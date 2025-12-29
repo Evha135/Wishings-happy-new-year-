@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<title>Umwaka Mushya Muhire</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* UTUNYENYERI */
+.star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+    0%{transform:scale(0.5);background:white;}
+    50%{transform:scale(1.2);background:gold;}
+    100%{transform:scale(0.8);background:cyan;}
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:330px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    z-index:10;
+}
+h1{color:#e67e22;}
+p{color:#333;font-size:15px;margin:12px 0;}
+
+input{
+    width:90%;
+    padding:8px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+}
+.fire{background:#e74c3c;color:white;}
+.whatsapp{background:#25D366;color:white;}
+
+/* FIREWORKS */
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INDIRIMBO YA BACKGROUND -->
+<audio id="music" autoplay loop>
+    <!-- SHYIRAMO LINK Y'INDIRIMBO CYANGWA FILE .mp3 -->
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_ebc7f4bdf5.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🎉 Umwaka Mushya Muhire 🎉</h1>
+
+    <input type="text" id="izina" placeholder="Andika izina ryawe">
+
+    <p id="message">
+        Umwaka Mushya muhire! Nkwifurije amahoro n’imigisha myinshi.
+    </p>
+
+    <button onclick="hinduraUbutumwa()">Hindura Ubutumwa</button><br>
+    <button class="whatsapp" onclick="sangizaWhatsApp()">📤 Sangiza kuri WhatsApp</button>
+</div>
+
+<script>
+/* UBUTUMWA */
+const ubutumwa=[
+ "Umwaka Mushya muhire! {izina} nkwifurije amahoro n’imigisha myinshi.",
+ "Uyu mwaka mushya uzakuzanire ibyishimo n’intsinzi, {izina}.",
+ "{izina}, ibyarananiranye by’uyu mwaka birangire hano.",
+ "Imana igutungire inzozi zawe muri uyu mwaka mushya, {izina}.",
+ "Umwaka Mushya muhire {izina} n’umuryango wawe wose ❤️"
+];
+
+function hinduraUbutumwa(){
+    const r=Math.floor(Math.random()*ubutumwa.length);
+    const izina=document.getElementById("izina").value || "Nshuti";
+    document.getElementById("message").innerText=
+        ubutumwa[r].replace("{izina}",izina);
+}
+
+/* UTUNYENYERI */
+for(let i=0;i<80;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.top=Math.random()*innerHeight+"px";
+    s.style.left=Math.random()*innerWidth+"px";
+    s.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(s);
+}
+
+/* FIREWORKS ZIHORAHO */
+setInterval(()=>{
+    for(let i=0;i<20;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.top=Math.random()*innerHeight+"px";
+        f.style.left=Math.random()*innerWidth+"px";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+},1500);
+
+/* WHATSAPP SHARE */
+function sangizaWhatsApp(){
+    const text=document.getElementById("message").innerText;
+    window.open(
+      "https://wa.me/?text="+encodeURIComponent(text),
+      "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
